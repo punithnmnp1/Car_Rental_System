@@ -1,30 +1,37 @@
-# Car_Rental_System
-The Car Rental System is a user-friendly software solution that simplifies the vehicle rental process for car rental companies and individual car owners. It offers a comprehensive platform where customers can browse through a database of available vehicles, create accounts, and securely log in. The system enables customers to search for vehicles based on their preferences, make reservations, and manage bookings. With features like vehicle inventory management and customer registration, the Car Rental System aims to optimize the rental experience, providing convenience and efficiency for both renters and providers.Project about the Car Rental System created in 6th sem of engineering
-Step 1: Vehicle Inventory Management
-The Car Rental System maintains a comprehensive database of available vehicles for rent. Each vehicle's details, including make, model, year of manufacture, registration number, and rental cost, are stored in the system.
+# Car rental system
 
-Step 2: Customer Registration and Authentication
-The system allows customers to create accounts and authenticate themselves through secure login methods. Once registered, customers can manage their profiles, view booking history, and receive personalized offers.
+Two tools share the same six daily rates. The C# tool calculates a quote without storing customer details. The original C++ program manages bookings, invoices and cancellations.
 
-Step 3: Vehicle Search and Reservation
-Customers can search for available vehicles based on their preferences, such as location, vehicle type, and rental dates. The system presents a list of suitable options for the customer to choose from.
+## Quick quote in C#
 
-Step 4: Booking and Confirmation
-Once customers have selected their desired vehicle, they can proceed to make a reservation for the specific rental period. The system ensures that the selected vehicle is reserved for the customer during the chosen dates.
+With the .NET 10 SDK, run these commands from the repository root.
 
-Step 5: Payment Processing
-The Car Rental System facilitates secure and convenient payment processing. Customers can pay for their bookings online through various payment methods integrated into the system.
+```sh
+dotnet run --file Quote.cs -- --list
+dotnet run --file Quote.cs -- 3 4
+```
 
-Step 6: Rental Period Management
-During the rental period, the system keeps track of the vehicle's availability and notifies both the customer and the rental provider about upcoming returns or extensions.
+The second command selects a Ford for four days.
 
-Step 7: Return and Check-out
-When the rental period ends, customers return the vehicle, and the system updates the vehicle's status as available for other customers. The system generates invoices and receipts for completed rentals.
+```json
+{"model":"Ford","days":4,"dailyRate":175,"total":700}
+```
 
-Step 8: Maintenance and Reporting
-The Car Rental System allows rental providers to schedule vehicle maintenance, track rental metrics, generate reports on revenues, and monitor overall business performance for better decision-making.
+Model IDs outside 1–6, fractional days and nonpositive days return exit code 2. The total uses 64-bit arithmetic. Prices use the original project's illustrative units.
 
-Step 9: Customer Support and Feedback
-The system offers customer support through various channels and collects feedback to enhance the rental experience continually.
+## Booking console in C++
 
-The Car Rental System aims to optimize the rental process, ensuring a seamless and efficient experience for both rental providers and customers.
+Open CarRental.cbp in Code::Blocks with a C++11 compiler or build from a terminal on Windows.
+
+```sh
+g++ -std=c++11 main.cpp -o rental.exe
+.\rental.exe
+```
+
+Run beside the text assets. Use fictional details and a fresh output filename. The console displays vehicle information and writes plain-text rental records. It is a single-user demo. Keep records out of Git.
+
+## Checks
+
+- Model 1 for one day should cost 150. Model 6 for two days should cost 450.
+- Enter letters, 0 and negative days in the console. Each should prompt again.
+- Compare a modified invoice with the C# quote for the same model and duration.
