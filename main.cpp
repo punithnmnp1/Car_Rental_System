@@ -1,6 +1,10 @@
 #include <iostream>  //input/output
 #include <fstream>		//file
-#include <unistd.h>   //sleep
+#include <thread>
+#include <chrono>
+#include <string>
+#include <cstdio>
+#include <cstring>
 #include <iomanip>  //setting width
 #include <ctime>	//time
 #include <unordered_map>  //hash table
@@ -83,11 +87,11 @@ void Rent::welcome()
             cout << str << endl;
     }
     inputFile.close();
-    sleep(1);
+    std::this_thread::sleep_for(std::chrono::seconds(1));
     cout << "\nStarting the program please wait....." << endl;
-    sleep(1);
+    std::this_thread::sleep_for(std::chrono::seconds(1));
     cout << "\nloading up files....." << endl;
-    sleep(1); //function which waits for (n) seconds
+    std::this_thread::sleep_for(std::chrono::seconds(1)); //function which waits for (n) seconds
     system("CLS"); //cleares screen
 }
 
@@ -160,37 +164,37 @@ void Rent::data()
             system("CLS");
             cout << "You have chosen Toyota model 2021" << endl;
             fileReader("Toyota.txt");
-            sleep(2);
+            std::this_thread::sleep_for(std::chrono::seconds(2));
             break;
         case 2:
             system("CLS");
             cout << "You have chosen Hyundai model 2019" << endl;
             fileReader("Hyundai.txt");
-            sleep(2);
+            std::this_thread::sleep_for(std::chrono::seconds(2));
             break;
         case 3:
             system("CLS");
             cout << "You have chosen Ford model 2020" << endl;
             fileReader("Ford.txt");
-            sleep(2);
+            std::this_thread::sleep_for(std::chrono::seconds(2));
             break;
         case 4:
             system("CLS");
             cout << "You have chosen Maruthi Suzuki model 2022" << endl;
             fileReader("Maruthi_Suzuki.txt");
-            sleep(2);
+            std::this_thread::sleep_for(std::chrono::seconds(2));
             break;
         case 5:
             system("CLS");
             cout << "You have chosen Benz model 2023" << endl;
             fileReader("Benz.txt");
-            sleep(2);
+            std::this_thread::sleep_for(std::chrono::seconds(2));
             break;
         case 6:
             system("CLS");
             cout << "You have chosen Lamborgini model 2021" << endl;
             fileReader("Lamborgini.txt");
-            sleep(2);
+            std::this_thread::sleep_for(std::chrono::seconds(2));
             break;
         default:
             cout << "Invalid Car Model. Please try again!" << endl;
@@ -245,10 +249,10 @@ void Rent::data()
 
 void Rent::invoiceAmount()
 {
-    sleep(1);
+    std::this_thread::sleep_for(std::chrono::seconds(1));
     system("CLS");
     cout << "Calculating rent. Please wait......" << endl;
-    sleep(2);
+    std::this_thread::sleep_for(std::chrono::seconds(2));
     const int dailyRates[] = {150, 160, 175, 190, 200, 225};
     rent_Fee = numberOfDays * dailyRates[car_model - 1];
 }
