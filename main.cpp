@@ -5,7 +5,22 @@
 #include <ctime>	//time
 #include <unordered_map>  //hash table
 
+#include <sstream>
+#include <cstdlib>
 using namespace std;
+
+int readPositive(int maximum) {
+    string line;
+    while (getline(cin >> ws, line)) {
+        istringstream input(line);
+        int value;
+        char extra;
+        if ((input >> value) && !(input >> extra) && value > 0 && value <= maximum)
+            return value;
+        cout << "Enter a whole number from 1 to " << maximum << ": ";
+    }
+    exit(EXIT_FAILURE);
+}
 
 // customer class
 class Customer
@@ -137,7 +152,7 @@ void Rent::data()
         cout << endl;
         cout << "\t\t\t\t__________________________________________________________________" << endl;
         cout << "\n\t\t\t\tChoose: ";
-        cin >> car_model;
+        car_model = readPositive(6);
         cout << endl;
 
         switch (car_model) {
@@ -182,7 +197,7 @@ void Rent::data()
             fileReader("thanks.txt");
             exit(0);
         }
-    } while (car_model < 1 && car_model > 6);
+    } while (car_model < 1 || car_model > 6);
 
     cout << "________________________________________________________________________________________________" << endl;
     cout << "Please provide the following information:" << endl;
@@ -207,7 +222,7 @@ void Rent::data()
         }
     } while (!uniqueCarNumber);
     cout << "Number of days you wish to rent the car : ";
-    cin >> numberOfDays;
+    numberOfDays = readPositive(2147483647 / 225);
     cout << endl;
     }else{
     system("CLS");
@@ -234,18 +249,8 @@ void Rent::invoiceAmount()
     system("CLS");
     cout << "Calculating rent. Please wait......" << endl;
     sleep(2);
-    if (car_model == 1)
-        rent_Fee = numberOfDays * 150;
-    if (car_model == 2)
-        rent_Fee = numberOfDays * 160;
-    if (car_model == 3)
-        rent_Fee = numberOfDays * 175;
-    if (car_model == 4)
-        rent_Fee = numberOfDays * 190;
-    if (car_model == 5)
-        rent_Fee = numberOfDays * 200;
-    if (car_model == 6)
-        rent_Fee = numberOfDays * 225;
+    const int dailyRates[] = {150, 160, 175, 190, 200, 225};
+    rent_Fee = numberOfDays * dailyRates[car_model - 1];
 }
 void Rent::modify()
 {
@@ -276,7 +281,7 @@ void Rent::modify()
         cout << "Customer's address: ";
         cin >>customer.address;
         cout<<"no.of days car rented: ";
-        cin>>numberOfDays;
+        numberOfDays = readPositive(2147483647 / 225);
 
         // Update the rental details in the hash table
         customerRecords[car_Number] = customer;
